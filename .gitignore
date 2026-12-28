@@ -1,0 +1,17 @@
+﻿# Build artifacts
+*.o
+*.obj
+*.exe
+*.out
+
+# Local/runtime data
+SmartDesk/data/*.dat
+SmartDesk/data/*.log
+SmartDesk/reports/*
+SmartDesk/backups/*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp

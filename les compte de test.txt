@@ -1,0 +1,3 @@
+admin / admin123 (Administrator)
+tech1 / tech123 (Technician)
+emp1 / emp123 (Employee)
