@@ -60,16 +60,8 @@ int main(void) {
     statistics_init(&g_stats);
     
     // Try to load existing data
-    char hermes_home[512];
-    #ifdef _WIN32
-        // Try common locations
-        snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-    #else
-        snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-    #endif
-    
     char data_dir[512];
-    snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+    get_data_dir(data_dir, sizeof(data_dir));
     
     // Ensure data directory exists
     ensure_dir(data_dir);
@@ -283,14 +275,8 @@ void app_menu_admin(void) {
                 g_users[g_user_count - 1] = new_user;
                 
                 // Save to file
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "users.dat");
@@ -343,14 +329,8 @@ void app_menu_admin(void) {
                 }
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "users.dat");
@@ -389,14 +369,8 @@ void app_menu_admin(void) {
                     if (ch == 'y' || ch == 'Y') {
                         g_users[id - 1].active = 0;
                         // Save
-                        char hermes_home[512];
-                        #ifdef _WIN32
-                            snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                        #else
-                            snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                        #endif
                         char data_dir[512];
-                        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                        get_data_dir(data_dir, sizeof(data_dir));
                         ensure_dir(data_dir);
                         char path[512];
                         snprintf(path, sizeof(path), "%s/%s", data_dir, "users.dat");
@@ -421,14 +395,8 @@ void app_menu_admin(void) {
                     }
                     
                     // Save
-                    char hermes_home[512];
-                    #ifdef _WIN32
-                        snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                    #else
-                        snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                    #endif
                     char data_dir[512];
-                    snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                    get_data_dir(data_dir, sizeof(data_dir));
                     ensure_dir(data_dir);
                     char path[512];
                     snprintf(path, sizeof(path), "%s/%s", data_dir, "users.dat");
@@ -776,14 +744,8 @@ void app_menu_tickets(void) {
                 t->last_modified = time(NULL);
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -911,14 +873,8 @@ void app_menu_tickets(void) {
                         t->status = STATUS_ASSIGNED;
                         
                         // Save
-                        char hermes_home[512];
-                        #ifdef _WIN32
-                            snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                        #else
-                            snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                        #endif
                         char data_dir[512];
-                        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                        get_data_dir(data_dir, sizeof(data_dir));
                         ensure_dir(data_dir);
                         char path[512];
                         snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -954,14 +910,8 @@ void app_menu_tickets(void) {
                         t->status = STATUS_ASSIGNED;
                         
                         // Save
-                        char hermes_home[512];
-                        #ifdef _WIN32
-                            snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                        #else
-                            snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                        #endif
                         char data_dir[512];
-                        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                        get_data_dir(data_dir, sizeof(data_dir));
                         ensure_dir(data_dir);
                         char path[512];
                         snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1023,14 +973,8 @@ void app_menu_tickets(void) {
                 }
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1077,14 +1021,8 @@ void app_menu_tickets(void) {
                 t->reopen_count++;
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1194,14 +1132,8 @@ void app_menu_technician(void) {
                 t->last_modified = time(NULL);
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1256,14 +1188,8 @@ void app_menu_technician(void) {
                 t->last_modified = time(NULL);
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1314,14 +1240,8 @@ void app_menu_technician(void) {
                 t->last_modified = time(NULL);
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1362,14 +1282,8 @@ void app_menu_technician(void) {
                 t->last_modified = time(NULL);
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1414,14 +1328,8 @@ void app_menu_technician(void) {
                                           tid, 2.5); // placeholder time
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "tickets.dat");
@@ -1537,14 +1445,8 @@ void app_menu_equipment(void) {
                 g_equipment[g_equip_count - 1] = new_eq;
                 
                 // Save
-                char hermes_home[512];
-                #ifdef _WIN32
-                    snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-                #else
-                    snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-                #endif
                 char data_dir[512];
-                snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+                get_data_dir(data_dir, sizeof(data_dir));
                 ensure_dir(data_dir);
                 char path[512];
                 snprintf(path, sizeof(path), "%s/%s", data_dir, "equipment.dat");
@@ -1767,9 +1669,13 @@ void app_menu_statistics(void) {
                 break;
             case 6: {
                 // Export reports
-                snprintf(buf, sizeof(buf), "%s/reports", 
-                    // Would need hermes_home path
-                    "E:\\ing1_y_tekup\\PROGRAMMATION_C\\project\\SmartDesk\\reports");
+                char data_dir[512];
+                get_data_dir(data_dir, sizeof(data_dir));
+                char *slash = strrchr(data_dir, '\\');
+                if (!slash) slash = strrchr(data_dir, '/');
+                if (slash) { snprintf(slash + 1, (size_t)(sizeof(data_dir) - (slash + 1 - data_dir)), "reports"); }
+                else { snprintf(data_dir, sizeof(data_dir), "reports"); }
+                snprintf(buf, sizeof(buf), "%s", data_dir);
                 
                 statistics_generate_summary(&g_stats, buf, sizeof(buf));
                 printf("Summary report generated.\n");
@@ -1823,14 +1729,8 @@ void app_menu_backup(void) {
         
         choice = safe_read_int();
         
-        char hermes_home[512];
-        #ifdef _WIN32
-            snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-        #else
-            snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-        #endif
         char data_dir[512];
-        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+        get_data_dir(data_dir, sizeof(data_dir));
         ensure_dir(data_dir);
         
         switch (choice) {

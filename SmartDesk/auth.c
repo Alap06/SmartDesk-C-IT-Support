@@ -25,15 +25,8 @@ int authenticate_user(const char *username, const char *password) {
     
     // Load users if not already loaded
     if (g_stored_users == NULL) {
-        char hermes_home[512];
-#ifdef _WIN32
-        snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", 
-            getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-#else
-        snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-#endif
-        char data_dir[512];
-        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+    char data_dir[512];
+    get_data_dir(data_dir, sizeof(data_dir));
         ensure_dir(data_dir);
         
         char path[512];
@@ -65,15 +58,8 @@ int authenticate_user(const char *username, const char *password) {
 int auth_init(void) {
     // Load users on startup
     if (g_stored_users == NULL) {
-        char hermes_home[512];
-#ifdef _WIN32
-        snprintf(hermes_home, sizeof(hermes_home), "%s\\hermes", 
-            getenv("LOCALAPPDATA") ? getenv("LOCALAPPDATA") : "C:\\Users\\Mr Ala\\AppData\\Local");
-#else
-        snprintf(hermes_home, sizeof(hermes_home), "%s/.hermes", getenv("HOME") ? getenv("HOME") : ".");
-#endif
-        char data_dir[512];
-        snprintf(data_dir, sizeof(data_dir), "%s/data", hermes_home);
+    char data_dir[512];
+    get_data_dir(data_dir, sizeof(data_dir));
         ensure_dir(data_dir);
         
         char path[512];

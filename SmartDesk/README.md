@@ -18,7 +18,6 @@ Le projet met en pratique les notions fondamentales de la programmation C : **st
 - [Compilation](#compilation)
 - [Exécution](#exécution)
 - [Premier lancement (comptes)](#premier-lancement-comptes)
-- [Captures d’écran (console)](#captures-décran-console)
 - [Limites connues](#limites-connues)
 - [Pistes d’amélioration](#pistes-damélioration)
 - [Contexte académique](#contexte-académique)
@@ -124,7 +123,7 @@ project/
     ├── validation.c/.h         # Validation des entrées et conversions
     ├── utils.c / utils.h       # Types, constantes, utilitaires communs
     ├── Makefile                # Compilation
-    ├── data/                   # Données runtime (générées)
+    ├── data/                   # Données runtime (.dat) — créées automatiquement
     ├── reports/                # Rapports générés
     └── backups/                # Sauvegardes
 ```
@@ -184,20 +183,24 @@ Les données sont sauvegardées dans des fichiers binaires (`.dat`) :
 - `activity_logs.dat`
 - `notifications.dat`
 
-### Emplacement (Windows)
+### Emplacement
 
-Par défaut, l’application utilise le dossier :
-
-```text
-%LOCALAPPDATA%\hermes\data
-```
-
-Exemple :
+Par défaut, l’application stocke les données dans le dossier `data/` **à côté de l’exécutable** :
 
 ```text
-C:\Users\<Utilisateur>\AppData\Local\hermes\data
+SmartDesk\data\          (Windows)
+SmartDesk/data/          (Linux/macOS)
 ```
 
+Dans ce projet :
+
+```text
+E:\ing1_y_tekup\PROGRAMMATION_C\project\SmartDesk\data
+```
+
+Le dossier est créé automatiquement au démarrage.
+
+> Vous pouvez remplacer cet emplacement en définissant la variable d’environnement `SMARTDESK_DATA_DIR` avant de lancer le programme (utile pour les tests ou une installation portable).
 > Les fichiers `.dat` sont des formats binaires internes au programme (non destinés à être édités manuellement).
 
 ---
@@ -267,13 +270,13 @@ Au **premier lancement**, aucun fichier utilisateur n’existe encore, donc la c
 
 ### Solution recommandée (test rapide) : créer un compte admin initial
 
-Créez le dossier de données puis un fichier `users.dat` contenant un compte administrateur.  
-Exemple PowerShell (Windows) :
+Créez le fichier `SmartDesk\data\users.dat` contenant des comptes de test.  
+Exemple PowerShell (Windows, à exécuter depuis la racine du projet) :
 
 ```powershell
 python -c "
 import os, struct
-d = os.path.join(os.environ['LOCALAPPDATA'], 'hermes', 'data')
+d = os.path.join('SmartDesk','data')
 os.makedirs(d, exist_ok=True)
 users = [(1,'admin','admin123',3,1),(2,'tech1','tech123',2,1),(3,'emp1','emp123',1,1)]
 with open(os.path.join(d,'users.dat'),'wb') as f:
@@ -294,18 +297,6 @@ Comptes de test créés :
 | Employé | `emp1` | `emp123` |
 
 > Les mots de passe sont stockés en clair dans cette version académique (voir limites).
-
----
-
-## Captures d’écran (console)
-
-Exemple de flux (console) :
-
-- écran de connexion ;
-- tableau de bord (rôle, statistiques rapides) ;
-- menus : utilisateurs, tickets, priorité, notifications, statistiques, sauvegarde.
-
-*(Vous pouvez ajouter ici des captures d’écran PNG/GIF dans le dépôt pour illustrer l’exécution.)*
 
 ---
 

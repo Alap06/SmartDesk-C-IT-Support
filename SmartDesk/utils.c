@@ -1,5 +1,46 @@
 #include "utils.h"
 #include <ctype.h>
+#ifdef _WIN32
+#include <windows.h>
+#include <direct.h>
+#else
+#include <unistd.h>
+#include <limits.h>
+#endif
+
+// Resolve the data directory used for persistent storage.
+// Default: <project>/SmartDesk/data (relative to the executable location).
+// Can be overridden by setting the SMARTDESK_DATA_DIR environment variable.
+void get_data_dir(char *buf, int buf_size) {
+    const char *env = getenv("SMARTDESK_DATA_DIR");
+    if (env && env[0] != '\0') {
+        snprintf(buf, (size_t)buf_size, "%s", env);
+        return;
+    }
+
+#ifdef _WIN32
+    char exe_path[512];
+    DWORD len = GetModuleFileNameA(NULL, exe_path, (DWORD)sizeof(exe_path));
+    if (len > 0 && len < (DWORD)sizeof(exe_path)) {
+        char *slash = strrchr(exe_path, '\\');
+        if (slash) *slash = '\0';
+        snprintf(buf, (size_t)buf_size, "%s\\data", exe_path);
+        return;
+    }
+    snprintf(buf, (size_t)buf_size, ".\\data");
+#else
+    char exe_path[512];
+    ssize_t len = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
+    if (len > 0) {
+        exe_path[len] = '\0';
+        char *slash = strrchr(exe_path, '/');
+        if (slash) *slash = '\0';
+        snprintf(buf, (size_t)buf_size, "%s/data", exe_path);
+        return;
+    }
+    snprintf(buf, (size_t)buf_size, "./data");
+#endif
+}
 
 // Pause until the user presses Enter
 void pause_screen(void) {

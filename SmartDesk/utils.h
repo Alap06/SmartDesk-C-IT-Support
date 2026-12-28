@@ -185,6 +185,7 @@ struct Stack {
 
 // Function declarations
 int ensure_dir(const char *path);
+void get_data_dir(char *buf, int buf_size);
 void pause_screen(void);
 int get_integer_input(void);
 void clear_input_buffer(void);
